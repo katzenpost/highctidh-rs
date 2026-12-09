@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "generator": "github.com/katzenpost/hpqc/testvectors/cmd/generate",
+  "primitive": "nike_schemes",
+  "description": "The ctidh511 cases of hpqc's testvectors/nike/schemes.json. Each key pair is GenerateKeyPairFromEntropy over HKDF-BLAKE2b-512 with secret \"hpqc-vector-seed-\" + label and info the case name; labels nike_alice, nike_bob, nike_blinding_factor. The blinded key is the blinding factor's group action on alice's public key.",
+  "vectors": [
+    {
+      "name": "ctidh511/case_1",
+      "scheme": "ctidh511",
+      "alice_private_key_hex": "fefe01fa0103fefdff02010104fd04fe0201fd0103fe0202040004ff00000209000101fb050000000200fffd050000ff00fcfefd00fefd01feff00010400ff0002ff00ff0002ff00fe00",
+      "alice_public_key_hex": "0756ae388d6ac7eda029c55740fb1e8830738a6b6cc69948f42471d78ba860f6d7f651c25353a3b4ca210b5462f2c022aa828682dacc558ba751b193475d5104",
+      "bob_private_key_hex": "fdfe00fbfd010000fc01030202010200fdfe03fe0101020002ff0400030200fffbfffd0200fcfffe00fe0001ff00ff0202010000010001fe030001fe020100fe0002ff00fe0001030000",
+      "bob_public_key_hex": "3f9a2355c9d12fee15e3f5bff9aa8df4cbd01602a835d9596dc598f3065aadcb97f41fdd818b43d3e1ee962e292a3bd4e4676d5caf7771f8264f3d1677e2500d",
+      "shared_secret_hex": "cd69b8df29dad93b0b04201255295b522fd94f949fbc6fab33c4a1e36927b3a181e5c6195afee65387c4d303de8bc1c3be06a2bf171a52042183576c7d752635",
+      "blinding_factor_hex": "0401020001fcfffefe0001030600f6ff00ff01fd0301feff00fdff04fe000004fffd0200ff02fc0000fd010000fe01ff0102fe010101fffbfe0100ff000102fc000001ff01ffff0101ff",
+      "blinded_alice_public_key_hex": "d235eac32b3adac20f63ca45080ae2a9bec847c58785719017121fe361edb00caf49635a727a38c4693b7928902305c3899080fdeb9a65ff9c35658ce220e02d"
+    },
+    {
+      "name": "ctidh511/case_2",
+      "scheme": "ctidh511",
+      "alice_private_key_hex": "ff0000fbff000101020204fe03f90200ff0201000000fafd0101010401f8fe000101fb00fe0101ffffff02020400fffd02fdff01fdfe01ff01fffeff000001fdfe0002000201000001ff",
+      "alice_public_key_hex": "6eafc550446547e5bad5c200f203919b1773ae102020119aa04848d9c0d2762ba299dceefe57d862d23a017c794841daf4c22c68e25e11450fd862f46022a90e",
+      "bob_private_key_hex": "04feff01fd02fe010002fd0005fd02010100f902010200050300fffd02000102fdfeff020104000301010301feff02fffe00fbff01fd00fdff020001ff01010202ff0000ff00010004ff",
+      "bob_public_key_hex": "68becd76a1805808689811ef01d5288d6e427d0985906407100f4862b503dc752ecefad5bf178b919683ba5d4fdb673026fa1198e78a89d5a79930e573c30f31",
+      "shared_secret_hex": "ac114fd20bdbd75f9072736124a332eceaa8d1cf75ed6fe58c521ddd9ff1e449825bb5157c9cc0cb5c3aaf9481dbefc8796237138b4f134c16d55f5f9fddab50",
+      "blinding_factor_hex": "02000403fe050002030202faff01020200f900020402fff8fffe0000ff0602fffe0401fefd000000ff03010005feff00ff01fdff0300000002fd02ff01010000ff03fe02000000fc00ff",
+      "blinded_alice_public_key_hex": "da606b45f1d02442c10ed8fbeca548456e94a5761fb723e66ebd1b28970df1dfbe62b7a36932d0721f7133489952d573ea4a0942ecd1ec541a423c51d571481e"
+    },
+    {
+      "name": "ctidh511/case_3",
+      "scheme": "ctidh511",
+      "alice_private_key_hex": "fe01fd00fafffb00fffcff0006ff090000020701ff00fdff01f700fffefd01fcff05fbff0100fe0002ff00fe03020202ff03ff00ff00ff0004040000fffd01000101ff0200020000fe01",
+      "alice_public_key_hex": "c9aee1f0d8ffceb06143e57d53bc9dab1e91a5e357127aea15c74292eb182d9c9fe43ea099f899a199bf16f975bad2e6371ebd458118cba5cbfe9e2bc5d95601",
+      "bob_private_key_hex": "fffbffff01ff02040202fa020101ff0101fc0000fbfc02f9ff010000ff00fd000300fdfb0100010002000205fe03fefdfc00000000000002ff02fd00fffc0000000201ff01ffff00fe01",
+      "bob_public_key_hex": "cdf3c0133ff8ec7cea88b9b21648a532fdfc73f4308601e93744cc48c66a81d289e0c9b1bbff1987159fcf3493da61217edb8f7a7a1dfaa28d34960b63a4a14c",
+      "shared_secret_hex": "8b31c3340a44ced87db26eea4e27fcd3d93e8a354e73507d9737428265affc61cbc35f83872cadd175a6422cc1788c401b61045ac81728536437fe0265fff211",
+      "blinding_factor_hex": "0400fe00ff0203000200f8fefffffb0100fdfd00fffffb01fe00fafd0405ff0001fc04000102fe0301fefffeff00fc0200fffe03feff0000ff0201fc0201ff00ff02fffe00fe01ff0001",
+      "blinded_alice_public_key_hex": "8889342f6ef71f4629d0a2a086132e3388266f9ec5e11482d64ade4d2964c151fc7f52f21475056d9a30eb1b641fbea3c1a0cec994f841f0cfcaa6c214e2c937"
+    }
+  ]
+}

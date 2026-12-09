@@ -3,7 +3,7 @@ name = "highctidh"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
-description = "CTIDH-1024 from the highctidh C library"
+description = "CTIDH from the highctidh C library"
 license-file = "LICENSE"
 repository = "https://github.com/katzenpost/highctidh-rs"
 publish = false
@@ -13,6 +13,10 @@ default = ["std"]
 std = ["subtle/std", "zeroize/std"]
 # Link a highctidh built elsewhere instead of compiling the vendored C.
 external = []
+# The other field sizes; CTIDH-1024 is always built.
+ctidh511 = []
+ctidh512 = []
+ctidh2048 = []
 
 [dependencies]
 rand_core = "0.10"

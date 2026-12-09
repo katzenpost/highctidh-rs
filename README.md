@@ -1,17 +1,17 @@
 # highctidh-rs
 
-Rust bindings to CTIDH-1024 from the highctidh C library, with the key and
-shared-secret encodings of hpqc's Go `ctidh1024` package. It is for Rust code
-that has to exchange CTIDH-1024 keys with
+Rust bindings to CTIDH from the highctidh C library, with the key and
+shared-secret encodings of hpqc's Go `ctidh511`, `ctidh512`, `ctidh1024` and
+`ctidh2048` packages. It is for Rust code that has to exchange CTIDH keys with
 [hpqc](https://github.com/katzenpost/hpqc), such as a Rust port of hpqc's NIKE
 wrapper.
 
 By default the crate builds a vendored copy of highctidh with `cc`; it offers key
 generation, key encoding and validation, the shared secret, and blinding
-(the group action on a public key). It covers CTIDH-1024 only; for the other
-CTIDH sizes or for Go, use highctidh or hpqc directly. It is `no_std` (it
-needs `alloc`) and builds for bare-metal targets such as
-`thumbv7em-none-eabihf`. It is not on crates.io.
+(the group action on a public key). CTIDH-1024 is always built; CTIDH-511,
+CTIDH-512 and CTIDH-2048 come with the `ctidh511`, `ctidh512` and `ctidh2048`
+features. It is `no_std` (it needs `alloc`) and builds for bare-metal targets
+such as `thumbv7em-none-eabihf`. It is not on crates.io.
 
 ## Quick start
 
@@ -41,14 +41,18 @@ fn main() {
 }
 ```
 
+The other sizes have the same API in their modules, e.g.
+`highctidh::ctidh512::{PrivateKey, PublicKey}`; the top-level names are
+`highctidh::ctidh1024`'s.
+
 ## Contents
 
-- [`src/lib.rs`](src/lib.rs): `PrivateKey`, `PublicKey` and `Error`.
-- [`src/ffi.rs`](src/ffi.rs): the calls into the C library.
-- [`build.rs`](build.rs): compiles the C sources with the flags highctidh's cgo binding uses, in its portable C form.
+- [`src/lib.rs`](src/lib.rs): a module per field size, and `Error`.
+- [`src/ctidh.rs`](src/ctidh.rs): the `PrivateKey` and `PublicKey` of a field size, and its calls into the C library.
+- [`build.rs`](build.rs): compiles the C sources of each field size with the flags highctidh's cgo binding uses, in its portable C form.
 - [`bare-metal/endian.h`](bare-metal/endian.h): the `<endian.h>` newlib lacks, used when the target has no OS.
-- [`highctidh/`](highctidh): the C sources of [codeberg.org/vula/highctidh](https://codeberg.org/vula/highctidh) v1.0.2026101300, `src/ctidh1024` only.
-- [`tests/go_vectors.rs`](tests/go_vectors.rs) and [`tests/ctidh1024.json`](tests/ctidh1024.json): hpqc's Go test vectors.
+- [`highctidh/`](highctidh): the C sources of [codeberg.org/vula/highctidh](https://codeberg.org/vula/highctidh) v1.0.2026101300, `src/ctidh511`, `src/ctidh512`, `src/ctidh1024` and `src/ctidh2048` without their Go and assembly files. `ctidh1024/fiat_p1024.h` adds 64-bit multiply and carry helpers for targets without a 128-bit integer type.
+- [`tests/go_vectors.rs`](tests/go_vectors.rs) and `tests/ctidh*.json`: hpqc's Go test vectors.
 
 ## Features and other targets
 
@@ -62,28 +66,40 @@ and libc headers, e.g. `gcc-arm-none-eabi` and `libnewlib-arm-none-eabi` for
 cargo build --no-default-features --target thumbv7em-none-eabihf
 ```
 
-On a target without an OS `randombytes.c` is left out, and the final link must
-provide `highctidh_1024_randombytes(void *, size_t)`.
+Only CTIDH-1024 is patched for targets without a 128-bit integer type.
+
+Each field size is its own static library, `highctidh<bits>`, and the C library
+prefixes all its symbols with `highctidh_<bits>_`, so the sizes link side by
+side. On a target without an OS `randombytes.c` is left out, and the final link
+must provide `highctidh_<bits>_randombytes(void *, size_t)` for each size.
 
 To link a highctidh built elsewhere instead, such as the T-Deck firmware's
 `kq_ctidh` component, set `HIGHCTIDH_LIB_DIR` to the directory holding the
-static library (named by `HIGHCTIDH_LIB_NAME`, default `highctidh1024`), or
-enable the `external` feature to link nothing and let the final link resolve
-the `highctidh_1024_*` symbols. It must be the 1024-bit build (`BITS=1024`).
+static libraries (`highctidh<bits>` for each size built; for CTIDH-1024,
+`HIGHCTIDH_LIB_NAME` if set), or enable the `external` feature to link nothing
+and let the final link resolve the `highctidh_<bits>_*` symbols.
 
 ## Compatibility
 
-Public keys and shared secrets are 128 bytes and private keys 130 bytes,
-encoded as hpqc's Go `ctidh1024` encodes them. Given the same random bytes,
-`PrivateKey::generate` returns the same key as Go's
-`GenerateKeyPairFromEntropy`. `tests/ctidh1024.json` holds the `ctidh1024`
-cases of hpqc's `testvectors/nike/schemes.json`; the crate matches their keys,
-shared secrets and blinded keys byte for byte.
+Keys are encoded as hpqc's Go packages encode them; shared secrets are as long
+as public keys.
+
+| Size | Public key | Private key |
+| --- | --- | --- |
+| CTIDH-511 | 64 | 74 |
+| CTIDH-512 | 64 | 74 |
+| CTIDH-1024 | 128 | 130 |
+| CTIDH-2048 | 256 | 231 |
+
+Given the same random bytes, `PrivateKey::generate` returns the same key as
+Go's `GenerateKeyPairFromEntropy`. `tests/ctidh<bits>.json` holds the cases of
+each size in hpqc's `testvectors/nike/schemes.json`; the crate matches their
+keys, shared secrets and blinded keys byte for byte.
 
 ## Testing and contributing
 
 ```
-cargo test
+cargo test --features ctidh511,ctidh512,ctidh2048
 cargo test --no-default-features
 ```
 
