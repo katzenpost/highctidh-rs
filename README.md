@@ -15,7 +15,8 @@ needs `alloc`) and builds for bare-metal targets such as
 
 ## Quick start
 
-You need Rust 1.88 or later and a C compiler.
+You need Rust 1.88 or later and a C compiler. Hosted builds are supported on
+Linux, FreeBSD and the other BSDs, and macOS; Windows is not supported.
 
 ```toml
 [dependencies]
